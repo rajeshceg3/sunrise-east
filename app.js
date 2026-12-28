@@ -87,8 +87,9 @@
         marksG.appendChild(c);
       });
       head.textContent = 'The marks made a band';
-      say.textContent = 'It swept north, came back, and only ' + onLine.length + ' mornings sat on the east line you can see: ' +
-        onLine.map(function(k){ return D[k][0].slice(5).replace('-','/'); }).join(' and ') + '. Your own mark is still there.';
+      say.textContent = 'It swept one way, came back, and only a few mornings sit on the east line: ' +
+        'the ones in March and in September, when day and night are the same length. ' +
+        'Your own mark is still there.';
       sliderWrap.hidden = true;
     }
   }
