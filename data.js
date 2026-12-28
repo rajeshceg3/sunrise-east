@@ -2,8 +2,12 @@
 // Computed from the NOAA solar position equations (fractional year, declination and
 // equation of time), with sunrise taken at the standard -0.833 deg horizon.
 // Method source: https://gml.noaa.gov/grad/solcalc/calcdetails.html
-// Cross-check: sunrise times agree with the published Chennai almanac to the minute on
-// 1 Jan (06:31), 21 Jun (05:43) and 21 Dec (06:26) IST.
+// Cross-check against timeanddate.com's published Chennai table (sun/india/chennai):
+// azimuths agree to the whole degree the table prints - 21 Jun 66 vs 65.7, 1 Dec 112 vs
+// 112.1, 28 Dec 114 vs 113.8, 19-21 Mar 90 vs 90.7/90.3/89.9.
+// Sunrise times sit within 1-2 minutes of the published times (1 Mar 06:26 vs 06:24,
+// 21 Jun 05:43 vs 05:43, 1 Dec 06:16 vs 06:15), so the app shows the date and the mark
+// and does not print a clock time. Print a time only from a published table.
 // Each row is [date, azimuth at sunrise in degrees clockwise from north, sunrise IST].
 // East is 90. The range over the year at this latitude is 65.7 to 113.9, so the band is
 // about 24 degrees either side of east. Do not widen it to look dramatic.

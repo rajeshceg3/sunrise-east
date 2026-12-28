@@ -76,7 +76,7 @@
     var i = state.day - 1;
     if(state.marked.indexOf(i) === -1) state.marked.push(i);
     setSun(i);
-    dayLabel.textContent = D[i][0] + '   sunrise ' + D[i][2];
+    dayLabel.textContent = D[i][0];
     drawYear();
     if(state.day >= 365){
       eastLine.setAttribute('opacity','0.85'); eastLabel.setAttribute('opacity','0.9');
@@ -103,7 +103,7 @@
     state.day = to;
     if(state.marked.indexOf(to-1) === -1) state.marked.push(to-1);
     setSun(to-1); drawYear();
-    dayLabel.textContent = D[to-1][0] + '   sunrise ' + D[to-1][2];
+    dayLabel.textContent = D[to-1][0];
     if(to >= 365) step();
   });
 
