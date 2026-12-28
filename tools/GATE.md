@@ -29,6 +29,25 @@ the repo. Any served-bytes check on this site strips those two anchored blocks a
 that does not strip them will report a false mismatch, and a stripper that removes anything else is
 doing too much.
 
+## Measured, 28 Dec 2026, served build 6b31f9db77ac
+
+Driven end to end at each width: a tap on the sky, the button, the slider to day 365.
+
+| width | scroll height vs viewport | scroll width vs viewport | smallest font | smallest control | caption below stage | child's mark still there |
+|---|---|---|---|---|---|---|
+| 320x568 | 568 = 568 | 320 = 320 | 14 | 48 | 47px | yes |
+| 390x844 | 844 = 844 | 390 = 390 | 14 | 48 | 47px | yes |
+| 412x915 | 915 = 915 | 412 = 412 | 14 | 48 | 47px | yes |
+| 768x1024 | 1024 = 1024 | 768 = 768 | 14 | 48 | 47px | yes |
+| 1280x800 | 800 = 800 | 1280 = 1280 | 14 | 48 | 47px | yes |
+| 1440x900 | 900 = 900 | 1440 = 1440 | 14 | 48 | 47px | yes |
+
+Zero console errors at every width. The ending, as it stands, says the shape and names no day.
+
+Note for whoever runs this next: `cloud_browser set-viewport` takes no `--tab-id`. Passing one makes
+every call in the loop fail, and the measurements all come back at the default 1280x720 while looking
+like six passes. Check that the reported width matches the width you asked for before trusting a row.
+
 ## Red cases to write before this app is trusted
 
 Not written yet. The three to carry over from the last app: text below the floor, an element that
