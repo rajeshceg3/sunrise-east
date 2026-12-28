@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Where the sun comes up</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <section id="stage" aria-label="A horizon, seen from one place">
+    <svg id="sky" viewBox="0 0 390 300" role="img" aria-labelledby="skyTitle">
+      <title id="skyTitle">A horizon with the points where the sun came up</title>
+      <defs>
+        <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1b2440"/><stop offset="1" stop-color="#3a4a6b"/>
+        </linearGradient>
+      </defs>
+      <rect x="0" y="0" width="390" height="300" fill="url(#dawn)"/>
+      <path id="ground" d="M0,236 Q195,214 390,236 L390,300 L0,300 Z" fill="#151a26"/>
+      <line id="eastLine" x1="195" y1="40" x2="195" y2="232" stroke="#8d7ad6" stroke-width="1.5" stroke-dasharray="4 5" opacity="0"/>
+      <text id="eastLabel" x="195" y="32" text-anchor="middle" fill="#b9a9f0" font-size="14" opacity="0">east</text>
+      <g id="marks"></g>
+      <g id="mine"></g>
+      <circle id="sun" cx="195" cy="120" r="9" fill="#ffd479" opacity="0"/>
+      <text id="arcHint" x="195" y="262" text-anchor="middle" fill="#8d93a8" font-size="14">tap the sky where the sun came up</text>
+    </svg>
+  </section>
+
+  <section id="panel">
+    <h1 id="head">Where did the sun come up this morning?</h1>
+    <p id="say">Stand in one place. Look east. Tap the sky where the sun first showed itself.</p>
+    <div id="controls">
+      <label id="sliderWrap" for="day" hidden>
+        <span id="dayLabel">day 1</span>
+        <input id="day" type="range" min="1" max="365" value="1" step="1">
+      </label>
+      <button id="act" type="button">That is where it came up</button>
+      <button id="again" type="button" hidden>Start again</button>
+    </div>
+  </section>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
