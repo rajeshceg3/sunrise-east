@@ -48,9 +48,20 @@ Note for whoever runs this next: `cloud_browser set-viewport` takes no `--tab-id
 every call in the loop fail, and the measurements all come back at the default 1280x720 while looking
 like six passes. Check that the reported width matches the width you asked for before trusting a row.
 
-## Red cases to write before this app is trusted
+## The red cases, and that they went red
 
-Not written yet. The three to carry over from the last app: text below the floor, an element that
-overflows the viewport, and the caption pulled up over the stage. Add one for this app's own
-failure: the child's mark disappearing when the year's marks redraw, which the measurement is
-`#mine circle` count after the last step.
+Each was injected into the live page after the lesson had been driven to its last step, and each was
+measured with the same instrument the green uses. 28 Dec 2026, served build 6b31f9db77ac.
+
+| # | defect injected | measurement | observed | verdict |
+|---|---|---|---|---|
+| 1 | the caption at 13px | smallest font on visible text | 13 | FAIL, caught |
+| 2 | an in-flow 2000px element | scroll width against viewport | 2432 vs 1280 | FAIL, caught |
+| 3 | the panel pulled up 120px | caption top against stage bottom | -73 | FAIL, caught |
+| 4 | the child's mark wiped at the redraw | `#mine circle` count after the last step | 0 | FAIL, caught |
+
+Case 4 is this app's own failure mode and the only one a screenshot would not show: the year's
+marks can redraw correctly while the child's own mark quietly goes missing, and the app still looks
+finished. The measurement is taken after the last step, not before it.
+
+All four were watched to go red before the green above was trusted.
